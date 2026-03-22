@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Placement Tracker — Find and connect with placed seniors for mentorship at NIT Raipur.">
+    <title>Placement Tracker — Find a Mentor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body mt-body">
+
+    <!-- Background -->
+    <div class="bg-layer"></div>
+    <div class="bg-overlay home-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="home-header" id="mtHeader">
+        <div class="home-header-inner">
+            <!-- Left: Back + Brand -->
+            <div class="ra-header-left">
+                <button class="ra-back-btn" id="mtBackBtn" aria-label="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="student-dashboard.html" class="home-brand">
+                    <div class="home-brand-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="home-brand-title">Placement Tracker</span>
+                </a>
+            </div>
+            <!-- Right: Nav -->
+            <nav class="home-nav">
+                <a href="student-dashboard.html" class="home-nav-link">
+                    <i class="fas fa-home"></i><span>Dashboard</span>
+                </a>
+                <a href="analytics.html" class="home-nav-link">
+                    <i class="fas fa-chart-line"></i><span>Analytics</span>
+                </a>
+                <a href="resume-analysis.html" class="home-nav-link">
+                    <i class="fas fa-file-alt"></i><span>Resume</span>
+                </a>
+                <div class="home-nav-profile" id="navProfile">
+                    <div class="home-profile-avatar" id="profileAvatar"><i class="fas fa-user"></i></div>
+                    <span class="home-profile-name" id="profileName">Profile</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main class="mt-main" id="mtMain">
+
+        <!-- ── PAGE HEADER ── -->
+        <section class="mt-page-header">
+            <div class="mt-page-header-icon">
+                <i class="fas fa-users-rectangle"></i>
+            </div>
+            <div>
+                <h1 class="mt-page-title">Find a Mentor</h1>
+                <p class="mt-page-subtitle">Connect with seniors who have already achieved your target placements</p>
+            </div>
+            <div class="mt-header-stats" id="mtHeaderStats">
+                <div class="mt-stat-pill"><i class="fas fa-user-graduate"></i><span id="totalMentors">88</span> Mentors</div>
+                <div class="mt-stat-pill mt-stat-pill-green"><i class="fas fa-star"></i><span id="recommendedCount">0</span> Recommended</div>
+            </div>
+        </section>
+
+        <!-- ── SEARCH + FILTERS ── -->
+        <div class="mt-controls-bar">
+            <!-- Search -->
+            <div class="mt-search-wrap">
+                <i class="fas fa-search mt-search-icon"></i>
+                <input type="text" id="mtSearch" class="mt-search-input" placeholder="Search mentors by name…" autocomplete="off">
+                <button class="mt-search-clear" id="mtSearchClear" style="display:none;" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="mt-filters-row">
+                <div class="mt-filter-group">
+                    <i class="fas fa-code-branch"></i>
+                    <select id="filterBranch" class="mt-select">
+                        <option value="">All Branches</option>
+                        <option value="CSE">CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Chemical">Chemical</option>
+                        <option value="Mining">Mining</option>
+                        <option value="MCA">MCA</option>
+                        <option value="Biomedical">Biomedical</option>
+                    </select>
+                </div>
+                <div class="mt-filter-group">
+                    <i class="fas fa-building"></i>
+                    <select id="filterCompany" class="mt-select">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+                <div class="mt-filter-group">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                    <select id="filterCtc" class="mt-select">
+                        <option value="">Any Package</option>
+                        <option value="10">10+ LPA</option>
+                        <option value="20">20+ LPA</option>
+                        <option value="30">30+ LPA</option>
+                        <option value="50">50+ LPA</option>
+                    </select>
+                </div>
+                <div class="mt-filter-group">
+                    <i class="fas fa-calendar-alt"></i>
+                    <select id="filterYear" class="mt-select">
+                        <option value="">Any Year</option>
+                        <option value="2022">2022 Batch</option>
+                        <option value="2023">2023 Batch</option>
+                        <option value="2024">2024 Batch</option>
+                    </select>
+                </div>
+                <button class="mt-filter-reset" id="mtResetBtn">
+                    <i class="fas fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- ── RESULTS SUMMARY ── -->
+        <div class="mt-results-bar" id="mtResultsBar">
+            <span class="mt-results-count" id="mtResultsCount">Showing all mentors</span>
+            <div class="mt-sort-row">
+                <span class="mt-sort-label">Sort by:</span>
+                <select id="mtSort" class="mt-select mt-sort-select">
+                    <option value="recommended">Recommended</option>
+                    <option value="ctc-desc">Highest Package</option>
+                    <option value="ctc-asc">Lowest Package</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ── RECOMMENDED SECTION ── -->
+        <section class="mt-section" id="recommendedSection" style="display:none;">
+            <div class="mt-section-header">
+                <div class="mt-section-title">
+                    <i class="fas fa-star"></i>
+                    Recommended for You
+                </div>
+                <span class="mt-section-badge" id="recommendedBadge">Same Branch</span>
+            </div>
+            <div class="mt-grid" id="recommendedGrid"></div>
+        </section>
+
+        <!-- ── ALL MENTORS SECTION ── -->
+        <section class="mt-section" id="allSection">
+            <div class="mt-section-header" id="allSectionHeader">
+                <div class="mt-section-title">
+                    <i class="fas fa-users"></i>
+                    All Mentors
+                </div>
+            </div>
+            <div class="mt-grid" id="allGrid"></div>
+
+            <!-- Empty State -->
+            <div class="mt-empty-state" id="mtEmptyState" style="display:none;">
+                <div class="mt-empty-icon"><i class="fas fa-user-slash"></i></div>
+                <p class="mt-empty-title">No mentors found</p>
+                <p class="mt-empty-sub">Try adjusting your search or filters</p>
+                <button class="mt-empty-reset" id="mtEmptyReset">
+                    <i class="fas fa-rotate-left"></i> Clear Filters
+                </button>
+            </div>
+
+            <!-- Error State -->
+            <div class="mt-empty-state mt-error-state" id="mtErrorState" style="display:none;">
+                <div class="mt-empty-icon"><i class="fas fa-circle-exclamation"></i></div>
+                <p class="mt-empty-title">Unable to load mentorship data</p>
+                <p class="mt-empty-sub">Please refresh the page or try again later</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="home-footer">
+            <div class="footer-divider">
+                <span class="divider-line"></span>
+                <span class="divider-text">NIT RAIPUR</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="credit">© 2026 Placement Tracker · NIT Raipur</p>
+        </footer>
+
+    </main>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div class="mt-toast" id="mtToast" role="alert" aria-live="assertive">
+        <div class="mt-toast-inner">
+            <i class="fas fa-circle-check mt-toast-icon"></i>
+            <div class="mt-toast-text">
+                <strong id="mtToastTitle">Request Sent!</strong>
+                <span id="mtToastSub">Your mentorship request has been sent successfully.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── REQUEST MODAL ── -->
+    <div class="mt-modal-backdrop" id="mtModalBackdrop">
+        <div class="mt-modal" id="mtModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="mt-modal-close" id="mtModalClose" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mt-modal-icon"><i class="fas fa-handshake"></i></div>
+            <h2 class="mt-modal-title" id="modalTitle">Request Mentorship</h2>
+            <p class="mt-modal-subtitle" id="modalSubtitle">from <strong id="modalMentorName">Senior</strong></p>
+            <div class="mt-modal-mentor-info" id="modalMentorInfo"></div>
+            <textarea id="mtModalMsg" class="mt-modal-textarea" placeholder="Write a short message about why you'd like mentorship (optional)…" rows="4" maxlength="300"></textarea>
+            <div class="mt-modal-char-count"><span id="charCount">0</span>/300</div>
+            <div class="mt-modal-actions">
+                <button class="mt-modal-cancel" id="mtModalCancel">Cancel</button>
+                <button class="mt-modal-confirm" id="mtModalConfirm">
+                    <i class="fas fa-paper-plane"></i> Send Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="mentorship.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Placement Tracker — View placement records for your branch at NIT Raipur.">
+    <title>Placement Tracker — Placement Records</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+
+    <!-- Background Layer -->
+    <div class="bg-layer"></div>
+    <div class="bg-overlay home-overlay"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="home-header" id="homeHeader">
+        <div class="home-header-inner">
+
+            <!-- Left: Branding -->
+            <a href="#" class="home-brand" id="homeBrand">
+                <div class="home-brand-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span class="home-brand-title">Placement Tracker</span>
+            </a>
+
+            <!-- Center: Search Bar -->
+            <div class="home-search-wrap">
+                <i class="fas fa-search home-search-icon"></i>
+                <input
+                    type="text"
+                    id="globalSearch"
+                    class="home-search-input"
+                    placeholder="Search students, companies..."
+                    autocomplete="off"
+                >
+                <kbd class="home-search-kbd">⌘K</kbd>
+            </div>
+
+            <!-- Right: Navigation -->
+            <nav class="home-nav" id="homeNav">
+                <a href="analytics.html" class="home-nav-link" id="navAnalytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="resume-analysis.html" class="home-nav-link" id="navResume">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Resume</span>
+                </a>
+                <a href="mentorship.html" class="home-nav-link" id="navMentorship">
+                    <i class="fas fa-users"></i>
+                    <span>Mentorship</span>
+                </a>
+                <div class="home-nav-profile" id="navProfile">
+                    <div class="home-profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="home-profile-name" id="profileName">Profile</span>
+                </div>
+            </nav>
+
+            <!-- Hamburger (Mobile) -->
+            <button class="home-hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="home-main" id="homeMain">
+
+        <!-- ───── WELCOME CARD ───── -->
+        <section class="home-welcome-card" id="welcomeCard">
+            <div class="home-welcome-glow"></div>
+            <div class="home-welcome-content">
+                <div class="home-welcome-left">
+                    <p class="home-welcome-label"><i class="fas fa-hand-sparkles"></i> Welcome back</p>
+                    <h2 class="home-welcome-name" id="welcomeName">Harsh Shukla!</h2>
+                    <div class="home-welcome-tags">
+                        <span class="home-tag" id="tagBranch">
+                            <i class="fas fa-code-branch"></i>
+                            <span id="branchText">CSE</span>
+                        </span>
+                        <span class="home-tag" id="tagBatch">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span id="batchText">Batch 2025</span>
+                        </span>
+                        <span class="home-tag" id="tagSemester">
+                            <i class="fas fa-layer-group"></i>
+                            <span id="semesterText">Sem 8</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="home-welcome-right">
+                    <div class="home-welcome-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── STATS CARDS SECTION ───── -->
+        <section class="home-stats-section" id="statsSection">
+            <div class="home-stats-grid">
+
+                <!-- Card 1: Students Placed -->
+                <div class="home-stat-card" id="statCardPlaced">
+                    <div class="home-stat-glow stat-glow-placed"></div>
+                    <div class="home-stat-icon stat-icon-placed">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value">342</span>
+                        <span class="home-stat-label">Students Placed (2024)</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Average Package -->
+                <div class="home-stat-card" id="statCardPackage">
+                    <div class="home-stat-glow stat-glow-highest"></div>
+                    <div class="home-stat-icon stat-icon-highest">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value">18.4 <small class="stat-unit">LPA</small></span>
+                        <span class="home-stat-label">Average Package</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Companies Visited -->
+                <div class="home-stat-card" id="statCardCompanies">
+                    <div class="home-stat-glow stat-glow-average"></div>
+                    <div class="home-stat-icon stat-icon-average">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value">87</span>
+                        <span class="home-stat-label">Companies Visited</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Placement Rate -->
+                <div class="home-stat-card" id="statCardRate">
+                    <div class="home-stat-glow stat-glow-percent"></div>
+                    <div class="home-stat-icon stat-icon-percent">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value">92<small class="stat-unit">%</small></span>
+                        <span class="home-stat-label">Placement Rate</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ───── PLACEMENT RECORDS SECTION ───── -->
+        <section class="home-section" id="records-section">
+            <div class="home-section-header">
+                <h3 class="home-section-title"><i class="fas fa-table"></i> Placement Records</h3>
+                <span class="home-section-badge" id="recordsBranchBadge">Branch: CSE</span>
+            </div>
+
+            <!-- Record Count + Search Info -->
+            <div class="records-toolbar" id="recordsToolbar">
+                <div class="records-count" id="recordsCount">
+                    <i class="fas fa-users"></i>
+                    <span id="recordsCountText">Showing 0 records</span>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="records-table-wrap" id="tableWrap">
+                <table class="records-table" id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th class="th-sno">S.No.</th>
+                            <th class="th-name">Student Name</th>
+                            <th class="th-company">Company</th>
+                            <th class="th-ctc">Package (CTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <!-- Rows rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="home-empty-state" id="emptyState" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <p id="emptyText">No placement records available for your branch yet.</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="home-empty-state records-error" id="errorState" style="display:none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Unable to fetch placement data. Please try again later.</p>
+            </div>
+        </section>
+
+        <!-- ───── FOOTER ───── -->
+        <footer class="home-footer">
+            <div class="footer-divider">
+                <span class="divider-line"></span>
+                <span class="divider-text">NIT RAIPUR</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="credit">© 2026 Placement Tracker · NIT Raipur</p>
+        </footer>
+
+    </main>
+
+    <script src="student-dashboard.js"></script>
+</body>
+</html>

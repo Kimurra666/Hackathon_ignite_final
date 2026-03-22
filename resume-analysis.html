@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Placement Tracker — AI-powered resume upload and evaluation for NIT Raipur students.">
+    <title>Placement Tracker — Resume Upload & Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="home-body ra-body">
+
+    <!-- Background -->
+    <div class="bg-layer"></div>
+    <div class="bg-overlay home-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="home-header" id="raHeader">
+        <div class="home-header-inner">
+            <div class="ra-header-left">
+                <button class="ra-back-btn" id="raBackBtn" aria-label="Back to Dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="student-dashboard.html" class="home-brand">
+                    <div class="home-brand-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="home-brand-title">Placement Tracker</span>
+                </a>
+            </div>
+            <nav class="home-nav" id="raNav">
+                <a href="student-dashboard.html" class="home-nav-link">
+                    <i class="fas fa-home"></i><span>Dashboard</span>
+                </a>
+                <a href="analytics.html" class="home-nav-link">
+                    <i class="fas fa-chart-line"></i><span>Analytics</span>
+                </a>
+                <div class="home-nav-profile" id="navProfile">
+                    <div class="home-profile-avatar" id="profileAvatar"><i class="fas fa-user"></i></div>
+                    <span class="home-profile-name" id="profileName">Profile</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main class="ra-main" id="raMain">
+
+        <!-- ── PAGE HEADER ── -->
+        <section class="ra-page-header">
+            <div class="ra-page-header-icon">
+                <i class="fas fa-file-waveform"></i>
+            </div>
+            <div>
+                <h1 class="ra-page-title">Resume Analysis</h1>
+                <p class="ra-page-subtitle">Upload your resume, set your targets, and get AI-powered placement readiness insights</p>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             SECTION 1 – UPLOAD CARD
+        ═══════════════════════════════════════════ -->
+        <div class="ra-upload-card ra-card" id="raUploadCard">
+            <div class="ra-card-header">
+                <i class="fas fa-cloud-arrow-up"></i>
+                <span>Upload Your Resume</span>
+                <span class="ra-card-badge">PDF only · Max 10 MB</span>
+            </div>
+
+            <!-- Drop Zone -->
+            <div class="ra-dropzone" id="raDropzone" role="button" tabindex="0" aria-label="Open file picker">
+                <div class="ra-dropzone-inner" id="raDropzoneInner">
+                    <div class="ra-drop-icon-wrap" id="raDropIconWrap">
+                        <i class="fas fa-file-arrow-up ra-drop-icon" id="raDropIcon"></i>
+                    </div>
+                    <p class="ra-drop-title" id="raDropTitle">Drag &amp; drop your resume here</p>
+                    <p class="ra-drop-sub" id="raDropSub">or <span class="ra-drop-browse">click to browse</span></p>
+                    <p class="ra-drop-hint">Supports: <strong>PDF</strong> only</p>
+                </div>
+                <input type="file" id="raFileInput" accept=".pdf" class="ra-file-input" aria-label="Choose resume PDF">
+            </div>
+
+            <!-- File Preview -->
+            <div class="ra-file-preview" id="raFilePreview" style="display:none;">
+                <div class="ra-file-preview-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="ra-file-preview-info">
+                    <span class="ra-file-name" id="raFileName">resume.pdf</span>
+                    <span class="ra-file-size" id="raFileSize">0 KB</span>
+                </div>
+                <div class="ra-file-actions">
+                    <button class="ra-file-action-btn ra-change-btn" id="raFileChange" aria-label="Change file">
+                        <i class="fas fa-rotate"></i> Change
+                    </button>
+                    <button class="ra-file-action-btn ra-remove-btn" id="raFileRemove" aria-label="Remove file">
+                        <i class="fas fa-times"></i> Remove
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div class="ra-upload-error" id="raUploadError" style="display:none;">
+                <i class="fas fa-triangle-exclamation"></i>
+                <span id="raUploadErrorText">Unsupported file format.</span>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SECTION 2 – TARGET ROLE
+        ═══════════════════════════════════════════ -->
+        <div class="ra-card ra-role-card-wrap">
+            <div class="ra-card-header">
+                <i class="fas fa-briefcase"></i>
+                <span>Target Role</span>
+                <span class="ra-card-badge-subtle">Select one or more</span>
+            </div>
+
+            <div class="ra-role-pills" id="raRolePills">
+                <button class="ra-pill" data-role="SDE" id="pill-SDE">
+                    <i class="fas fa-code"></i> SDE
+                </button>
+                <button class="ra-pill" data-role="Core" id="pill-Core">
+                    <i class="fas fa-microchip"></i> Core
+                </button>
+                <button class="ra-pill" data-role="Data" id="pill-Data">
+                    <i class="fas fa-database"></i> Data
+                </button>
+                <button class="ra-pill" data-role="Other" id="pill-Other">
+                    <i class="fas fa-ellipsis"></i> Other
+                </button>
+            </div>
+
+            <!-- Role progress bars + company sub-select -->
+            <div class="ra-role-details" id="raRoleDetails"></div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SECTION 3 – TARGET COMPANIES
+        ═══════════════════════════════════════════ -->
+        <div class="ra-card ra-companies-card">
+            <div class="ra-card-header">
+                <i class="fas fa-building"></i>
+                <span>Target Companies</span>
+            </div>
+
+            <div class="ra-company-grid" id="raCompanyGrid">
+                <!-- Rendered by JS -->
+            </div>
+
+            <div class="ra-company-footer">
+                <div class="ra-custom-company-wrap">
+                    <i class="fas fa-plus-circle"></i>
+                    <input type="text" id="raCustomCompany" class="ra-pref-input" placeholder="Specify company name…" autocomplete="off">
+                    <button class="ra-add-company-btn" id="raAddCompanyBtn" aria-label="Add company">Add</button>
+                </div>
+                <label class="ra-open-toggle" for="raOpenAny">
+                    <input type="checkbox" id="raOpenAny">
+                    <span class="ra-toggle-track"><span class="ra-toggle-thumb"></span></span>
+                    <span class="ra-open-label">Open to Any Company</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SUBMIT BUTTON
+        ═══════════════════════════════════════════ -->
+        <button class="ra-submit-btn" id="raSubmitBtn" disabled>
+            <span class="ra-btn-inner">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <span>Submit Resume &amp; Analyze</span>
+            </span>
+            <span class="ra-btn-shine"></span>
+        </button>
+
+        <!-- ── LOADING STATE ── -->
+        <div class="ra-loading" id="raLoading" style="display:none;" aria-live="polite">
+            <div class="ra-loading-inner">
+                <div class="ra-loading-ring"><div class="ra-loading-ring-inner"></div></div>
+                <p class="ra-loading-title">Analyzing your resume…</p>
+                <div class="ra-loading-steps" id="raLoadingSteps">
+                    <span class="ra-step active" id="raStep1"><i class="fas fa-file-lines"></i> Extracting text</span>
+                    <span class="ra-step" id="raStep2"><i class="fas fa-brain"></i> AI evaluation</span>
+                    <span class="ra-step" id="raStep3"><i class="fas fa-chart-pie"></i> Scoring</span>
+                    <span class="ra-step" id="raStep4"><i class="fas fa-bullseye"></i> Role matching</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             RESULTS
+        ═══════════════════════════════════════════ -->
+        <section class="ra-results" id="raResults" style="display:none;" aria-label="Analysis results">
+
+            <!-- ── SECTION 5: SCORE ── -->
+            <div class="ra-results-score-row">
+                <div class="ra-card ra-score-card" id="raScoreCard">
+                    <div class="ra-card-header">
+                        <i class="fas fa-star"></i>
+                        <span>Placement Readiness Score</span>
+                    </div>
+                    <div class="ra-score-wrap">
+                        <div class="ra-score-ring-wrap">
+                            <svg class="ra-score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="ra-ring-bg" cx="60" cy="60" r="50"/>
+                                <circle class="ra-ring-fill" id="raRingFill" cx="60" cy="60" r="50"/>
+                            </svg>
+                            <div class="ra-score-center">
+                                <span class="ra-score-num" id="raScoreNum">0</span>
+                                <span class="ra-score-pct">%</span>
+                            </div>
+                        </div>
+                        <div class="ra-score-label-wrap">
+                            <span class="ra-score-badge" id="raScoreBadge">Analyzing…</span>
+                            <p class="ra-score-desc" id="raScoreDesc">Your resume is being scored</p>
+                            <div class="ra-score-breakdown" id="raScoreBreakdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role Match -->
+                <div class="ra-card ra-match-card" id="raMatchCard">
+                    <div class="ra-card-header">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Role &amp; Company Match</span>
+                    </div>
+                    <div class="ra-match-list" id="raMatchList">
+                        <p class="ra-match-placeholder">Select target roles &amp; companies above to see match</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SECTION 6: IMPROVEMENT SUGGESTIONS ── -->
+            <div class="ra-card ra-suggestions-full-card">
+                <div class="ra-card-header ra-header-amber">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Improvement Suggestions</span>
+                </div>
+                <div class="ra-suggestions-grid" id="raSuggestionsGrid"></div>
+            </div>
+
+            <!-- ── SECTION 6B: STRENGTHS & WEAKNESSES ── -->
+            <div class="ra-sw-grid">
+                <div class="ra-card ra-feedback-card ra-strengths-card">
+                    <div class="ra-card-header ra-header-green">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Strengths</span>
+                    </div>
+                    <ul class="ra-feedback-list ra-list-green" id="raStrengthsList"></ul>
+                </div>
+                <div class="ra-card ra-feedback-card ra-weaknesses-card">
+                    <div class="ra-card-header ra-header-red">
+                        <i class="fas fa-circle-xmark"></i>
+                        <span>Weaknesses</span>
+                    </div>
+                    <ul class="ra-feedback-list ra-list-red" id="raWeaknessesList"></ul>
+                </div>
+            </div>
+
+            <!-- ── SECTION 7: SENIOR COMPARISON ── -->
+            <div class="ra-card ra-senior-card">
+                <div class="ra-card-header">
+                    <i class="fas fa-users-rectangle"></i>
+                    <span>Compare with Placed Seniors</span>
+                    <span class="ra-card-badge-subtle" id="raSeniorBadge">Based on your targets</span>
+                </div>
+                <div class="ra-senior-content" id="raSeniorContent">
+                    <p class="ra-match-placeholder">Analysis results will appear here after submission</p>
+                </div>
+            </div>
+
+            <!-- ── SECTION 8: GAP ANALYSIS ── -->
+            <div class="ra-card ra-gap-card">
+                <div class="ra-card-header ra-header-red">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span>What You're Missing</span>
+                </div>
+                <div class="ra-gap-content" id="raGapContent"></div>
+            </div>
+
+            <!-- Re-analyze -->
+            <div class="ra-reanalyze-row">
+                <button class="ra-reanalyze-btn" id="raReanalyzeBtn">
+                    <i class="fas fa-rotate-right"></i> Analyze Another Resume
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="home-footer">
+            <div class="footer-divider">
+                <span class="divider-line"></span>
+                <span class="divider-text">NIT RAIPUR</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="credit">© 2026 Placement Tracker · NIT Raipur</p>
+        </footer>
+
+    </main>
+
+    <script src="resume-analysis.js"></script>
+</body>
+</html>

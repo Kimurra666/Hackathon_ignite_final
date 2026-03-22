@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Placement Analytics — Explore placement trends across all branches at NIT Raipur.">
+    <title>Placement Tracker — Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body analytics-page-body">
+
+    <!-- Background Layer -->
+    <div class="bg-layer"></div>
+    <div class="bg-overlay home-overlay"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Page Slide-In Overlay (for transition) -->
+    <div class="page-slide-overlay" id="pageSlideOverlay"></div>
+
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="home-header" id="homeHeader">
+        <div class="home-header-inner">
+
+            <!-- Left: Branding -->
+            <a href="student-dashboard.html" class="home-brand" id="homeBrand">
+                <div class="home-brand-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <span class="home-brand-title">Placement Tracker</span>
+            </a>
+
+            <!-- Right: Navigation -->
+            <nav class="home-nav" id="homeNav">
+                <a href="analytics.html" class="home-nav-link active-nav-link" id="navAnalytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="student-dashboard.html" class="home-nav-link" id="navDashboard">
+                    <i class="fas fa-table"></i>
+                    <span>Records</span>
+                </a>
+                <a href="#" class="home-nav-link" id="navMentorship">
+                    <i class="fas fa-users"></i>
+                    <span>Mentorship</span>
+                </a>
+                <div class="home-nav-profile" id="navProfile">
+                    <div class="home-profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="home-profile-name" id="profileName">Profile</span>
+                </div>
+            </nav>
+
+            <!-- Hamburger (Mobile) -->
+            <button class="home-hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="home-main analytics-main" id="homeMain">
+
+        <!-- ───── PAGE HEADER ───── -->
+        <section class="analytics-page-header" id="analyticsPageHeader">
+            <div class="analytics-header-content">
+                <div class="analytics-header-badge">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Live Data · NIT Raipur 2024</span>
+                </div>
+                <h1 class="analytics-page-title">Placement Analytics</h1>
+                <p class="analytics-page-subtitle">Explore placement trends across all branches</p>
+            </div>
+        </section>
+
+        <!-- ───── FILTERS SECTION ───── -->
+        <section class="analytics-filters-section" id="filtersSection">
+            <div class="analytics-filters-card">
+                <div class="analytics-filters-row">
+
+                    <!-- Search Bar -->
+                    <div class="analytics-search-wrap">
+                        <i class="fas fa-search analytics-search-icon"></i>
+                        <input
+                            type="text"
+                            id="analyticsSearch"
+                            class="analytics-search-input"
+                            placeholder="Search companies..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <!-- Year Dropdown -->
+                    <div class="analytics-filter-group">
+                        <label class="analytics-filter-label" for="filterYear">
+                            <i class="fas fa-calendar-alt"></i> Year
+                        </label>
+                        <select id="filterYear" class="analytics-select">
+                            <option value="">All Years</option>
+                            <option value="2025">2025</option>
+                            <option value="2024" selected>2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+
+                    <!-- Company Dropdown -->
+                    <div class="analytics-filter-group">
+                        <label class="analytics-filter-label" for="filterCompany">
+                            <i class="fas fa-building"></i> Company
+                        </label>
+                        <select id="filterCompany" class="analytics-select">
+                            <option value="">All Companies</option>
+                        </select>
+                    </div>
+
+                    <!-- Branch Filter -->
+                    <div class="analytics-filter-group">
+                        <label class="analytics-filter-label" for="filterBranch">
+                            <i class="fas fa-code-branch"></i> Branch
+                        </label>
+                        <select id="filterBranch" class="analytics-select">
+                            <option value="">All Branches</option>
+                            <option value="BIO">Biomedical</option>
+                            <option value="CH">Chemical</option>
+                            <option value="CE">Civil</option>
+                            <option value="CSE">CSE</option>
+                            <option value="EE">Electrical</option>
+                            <option value="ECE">ECE</option>
+                            <option value="IT">IT</option>
+                            <option value="MCA">MCA</option>
+                            <option value="ME">Mechanical</option>
+                            <option value="Mining">Mining</option>
+                        </select>
+                    </div>
+
+                    <!-- Package Range -->
+                    <div class="analytics-filter-group analytics-filter-pkg">
+                        <label class="analytics-filter-label" for="filterPkgMin">
+                            <i class="fas fa-indian-rupee-sign"></i> Package (LPA)
+                        </label>
+                        <div class="analytics-pkg-range">
+                            <input type="number" id="filterPkgMin" class="analytics-pkg-input" placeholder="Min" min="0" max="100">
+                            <span class="pkg-range-sep">—</span>
+                            <input type="number" id="filterPkgMax" class="analytics-pkg-input" placeholder="Max" min="0" max="100">
+                        </div>
+                    </div>
+
+                    <!-- Apply Button -->
+                    <button class="analytics-apply-btn" id="applyFiltersBtn">
+                        <i class="fas fa-filter"></i>
+                        <span>Apply Filters</span>
+                    </button>
+
+                    <!-- Company Insights Button -->
+                    <button class="analytics-apply-btn analytics-insights-btn" id="companyInsightsBtn" disabled>
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                        <span>Company Insights</span>
+                    </button>
+
+                    <!-- Reset Button -->
+                    <button class="analytics-reset-btn" id="resetFiltersBtn">
+                        <i class="fas fa-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── STATS CARDS ───── -->
+        <section class="home-stats-section" id="statsSection">
+            <div class="home-stats-grid">
+
+                <!-- Card 1: Students Placed -->
+                <div class="home-stat-card" id="statCardPlaced">
+                    <div class="home-stat-glow stat-glow-placed"></div>
+                    <div class="home-stat-icon stat-icon-placed">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value" id="dynStatPlaced">88</span>
+                        <span class="home-stat-label">Students Placed</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Average Package -->
+                <div class="home-stat-card" id="statCardPackage">
+                    <div class="home-stat-glow stat-glow-highest"></div>
+                    <div class="home-stat-icon stat-icon-highest">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value" id="dynStatAvg">—<small class="stat-unit">LPA</small></span>
+                        <span class="home-stat-label">Average Package</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Companies Visited -->
+                <div class="home-stat-card" id="statCardCompanies">
+                    <div class="home-stat-glow stat-glow-average"></div>
+                    <div class="home-stat-icon stat-icon-average">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value" id="dynStatCompanies">—</span>
+                        <span class="home-stat-label">Companies Visited</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Placement Rate -->
+                <div class="home-stat-card" id="statCardRate">
+                    <div class="home-stat-glow stat-glow-percent"></div>
+                    <div class="home-stat-icon stat-icon-percent">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="home-stat-info">
+                        <span class="home-stat-value">92<small class="stat-unit">%</small></span>
+                        <span class="home-stat-label">Placement Rate</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ───── MINI INSIGHT TILES ───── -->
+        <section class="analytics-tiles-section" id="analyticsInsights">
+            <div class="analytics-tiles-grid">
+
+                <!-- Highest Package -->
+                <div class="analytics-tile tile-gold">
+                    <div class="tile-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="tile-info">
+                        <span class="tile-label">Highest Package</span>
+                        <span class="tile-value" id="tileHighest">— LPA</span>
+                    </div>
+                </div>
+
+                <!-- Lowest Package -->
+                <div class="analytics-tile tile-teal">
+                    <div class="tile-icon"><i class="fas fa-arrow-down-to-line"></i></div>
+                    <div class="tile-info">
+                        <span class="tile-label">Lowest Package</span>
+                        <span class="tile-value" id="tileLowest">— LPA</span>
+                    </div>
+                </div>
+
+                <!-- Top Hiring Company -->
+                <div class="analytics-tile tile-purple">
+                    <div class="tile-icon"><i class="fas fa-star"></i></div>
+                    <div class="tile-info">
+                        <span class="tile-label">Top Hiring Company</span>
+                        <span class="tile-value" id="tileTopCompany">—</span>
+                    </div>
+                </div>
+
+                <!-- Most Active Branch -->
+                <div class="analytics-tile tile-cyan">
+                    <div class="tile-icon"><i class="fas fa-fire"></i></div>
+                    <div class="tile-info">
+                        <span class="tile-label">Most Active Branch</span>
+                        <span class="tile-value" id="tileMostBranch">—</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ───── DATA TABLE ───── -->
+        <section class="home-section" id="analyticsTableSection">
+            <div class="home-section-header">
+                <h3 class="home-section-title"><i class="fas fa-table"></i> All-Branch Placement Records</h3>
+                <span class="home-section-badge" id="analyticsRecordsBadge">All Branches</span>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="records-toolbar" id="analyticsToolbar">
+                <div class="records-count" id="analyticsCount">
+                    <i class="fas fa-users"></i>
+                    <span id="analyticsCountText">Showing all records</span>
+                </div>
+                <div class="analytics-sort-wrap">
+                    <span class="sort-label">Sort by:</span>
+                    <button class="sort-btn active-sort" id="sortPackageBtn" data-sort="ctc">
+                        <i class="fas fa-indian-rupee-sign"></i> Package
+                        <i class="fas fa-sort-down sort-dir-icon" id="sortDirIcon"></i>
+                    </button>
+                    <button class="sort-btn" id="sortNameBtn" data-sort="name">
+                        <i class="fas fa-user"></i> Name
+                    </button>
+                    <button class="sort-btn" id="sortBranchBtn" data-sort="branch">
+                        <i class="fas fa-code-branch"></i> Branch
+                    </button>
+                    <button class="sort-btn" id="sortCompanyBtn" data-sort="company">
+                        <i class="fas fa-building"></i> Company
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="records-table-wrap" id="analyticsTableWrap">
+                <table class="records-table analytics-table" id="analyticsTable">
+                    <thead>
+                        <tr>
+                            <th class="th-sno">#</th>
+                            <th class="th-name">Student Name</th>
+                            <th class="th-branch">Branch</th>
+                            <th class="th-company">Company</th>
+                            <th class="th-ctc">Package (CTC)</th>
+                            <th class="th-year">Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analyticsBody">
+                        <!-- Rows rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="analytics-pagination" id="analyticsPagination">
+                <button class="page-btn" id="pagePrev"><i class="fas fa-chevron-left"></i></button>
+                <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                <button class="page-btn" id="pageNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Empty State -->
+            <div class="home-empty-state" id="analyticsEmptyState" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <p id="analyticsEmptyText">No records match your filters.</p>
+            </div>
+        </section>
+
+        <!-- ───── FOOTER ───── -->
+        <footer class="home-footer">
+            <div class="footer-divider">
+                <span class="divider-line"></span>
+                <span class="divider-text">NIT RAIPUR</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="credit">© 2026 Placement Tracker · NIT Raipur</p>
+        </footer>
+
+    </main>
+
+    <script src="analytics.js"></script>
+</body>
+</html>
